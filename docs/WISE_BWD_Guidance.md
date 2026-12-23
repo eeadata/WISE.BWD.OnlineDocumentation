@@ -68,6 +68,7 @@ Version 2026.1.1 12/06/2026 WATER INFORMATION WISE SYSTEM FOR EUROPE
 
 
 
+
 ## Monitoring and Classification of Bathing Waters 
 
 ### Characterisation table 
