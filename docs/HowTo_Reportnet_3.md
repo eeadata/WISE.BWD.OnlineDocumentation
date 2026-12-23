@@ -1,6 +1,6 @@
 
 
-# **How to use Reportnet 3 for the Bathing Water reporting** 
+# How to use Reportnet 3 for the Bathing Water reporting 
 
  **Date: December 2022** 
 

@@ -11,5 +11,3 @@ WISE_BWD_Guidance
 HowTo_Reportnet_3
 ```
 
-## Main sections
-...
