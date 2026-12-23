@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>WISE BWD Guidance &#8212; WISE.WFD.Documentation  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/customTable.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=18a8d5f5"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'WISE_BWD_Guidance';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/js/mermaid-zoom.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="How to use Reportnet 3 for the Bathing Water reporting" href="HowTo_Reportnet_3.html" />
+    <link rel="prev" title="WISE - Bathing Water Directive" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Water Framework Directive</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="ms-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    WISE BWD Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="HowTo_Reportnet_3.html">
+    How to use Reportnet 3 for the Bathing Water reporting
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    WISE BWD Guidance
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="HowTo_Reportnet_3.html">
+    How to use Reportnet 3 for the Bathing Water reporting
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">WISE BWD Guidance</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="wise-bwd-guidance">
+<h1><a class="toc-backref" href="#id12" role="doc-backlink">WISE BWD Guidance</a><a class="headerlink" href="#wise-bwd-guidance" title="Link to this heading">#</a></h1>
+<p>Guidance on the reporting of Bathing Water data to WISE</p>
+<p>Version 2026.1.1 12/06/2026 WATER INFORMATION WISE SYSTEM FOR EUROPE</p>
+<section id="contents">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Contents</a><a class="headerlink" href="#contents" title="Link to this heading">#</a></h2>
+<nav class="contents" id="id1">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#wise-bwd-guidance" id="id12">WISE BWD Guidance</a></p>
+<ul>
+<li><p><a class="reference internal" href="#contents" id="id13">Contents</a></p></li>
+<li><p><a class="reference internal" href="#list-of-figures" id="id14">List of Figures</a></p></li>
+<li><p><a class="reference internal" href="#list-of-tables" id="id15">List of Tables</a></p></li>
+<li><p><a class="reference internal" href="#introduction" id="id16">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#monitoring-and-classification-of-bathing-waters" id="id17">Monitoring and Classification of Bathing Waters</a></p>
+<ul>
+<li><p><a class="reference internal" href="#characterisation-table" id="id18">Characterisation table</a></p></li>
+<li><p><a class="reference internal" href="#seasonalperiod-table" id="id19">SeasonalPeriod table</a></p></li>
+<li><p><a class="reference internal" href="#monitoringresult-table" id="id20">MonitoringResult table</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#identification-of-bathing-waters" id="id21">Identification of Bathing Waters</a></p>
+<ul>
+<li><p><a class="reference internal" href="#protected-areas-under-the-water-framework-directive" id="id22">Protected Areas under the Water Framework Directive</a></p></li>
+<li><p><a class="reference internal" href="#coordinate-reference-systems" id="id23">Coordinate reference systems</a></p></li>
+<li><p><a class="reference internal" href="#data-exchange" id="id24">Data exchange</a></p></li>
+<li><p><a class="reference internal" href="#data-submission-and-resubmission" id="id25">Data submission and resubmission</a></p></li>
+<li><p><a class="reference internal" href="#bwd-spatial-data-set" id="id26">BWD spatial data set</a></p></li>
+<li><p><a class="reference internal" href="#bathing-water-spatial-data" id="id27">Bathing water spatial data</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#data-delivery-in-the-central-data-repository" id="id28">Data delivery in the Central Data Repository</a></p>
+<ul>
+<li><p><a class="reference internal" href="#data-submission-in-reportnet-2" id="id29">Data submission in Reportnet 2</a></p></li>
+<li><p><a class="reference internal" href="#resubmissions-and-updates" id="id30">Resubmissions and updates</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#references" id="id31">References</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+</section>
+<section id="list-of-figures">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">List of Figures</a><a class="headerlink" href="#list-of-figures" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#figure-1"><span class="std std-ref">Figure 1. BWD data model diagram</span></a></p></li>
+</ul>
+</section>
+<section id="list-of-tables">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">List of Tables</a><a class="headerlink" href="#list-of-tables" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#table-1"><span class="std std-ref">Table 1. Bathing water classification table (<code class="docutils literal notranslate"><span class="pre">Characterisation</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-2"><span class="std std-ref">Table 2. Bathing water quality status vocabulary (<code class="docutils literal notranslate"><span class="pre">BWDStatus</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-3"><span class="std std-ref">Table 3. Bathing water seasonal periods table (<code class="docutils literal notranslate"><span class="pre">SeasonalPeriod</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-4"><span class="std std-ref">Table 4. Bathing water seasonal period type vocabulary (<code class="docutils literal notranslate"><span class="pre">BWDPeriodType</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-5"><span class="std std-ref">Table 5. Bathing water monitoring results table (<code class="docutils literal notranslate"><span class="pre">MonitoringResult</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-6"><span class="std std-ref">Table 6. Bathing water sample status (<code class="docutils literal notranslate"><span class="pre">BWDSampleStatus</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-7"><span class="std std-ref">Table 7. Bathing water observation status vocabulary (<code class="docutils literal notranslate"><span class="pre">BWDObservationStatus</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="#table-8"><span class="std std-ref">Table 8. Bathing water spatial data</span></a></p></li>
+<li><p><a class="reference internal" href="#table-9"><span class="std std-ref">Table 9. WISE evolution type vocabulary</span></a></p></li>
+</ul>
+</section>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="http://data.europa.eu/eli/dir/2006/7/2014-01-01">The Bathing Water Directive reporting includes: the identification of the designated bathing waters and</a> their location [Article 13(2) of the BWD]; and the monitoring results and the classification of the bathing waters [Article 13(1) of the BWD].</p></li>
+<li><p>The reporting of the identification and location of a designated bathing water is done before the start of bathing season. If, compared to the previous season, no changes were introduced to the list in terms of identification, delisting, or attributes (name, coordinates, etc.), the submission of the list is not necessary.</p></li>
+<li><p>For Data Providers reporting under the Bathing Water Directive, this document provides guidance on the preparation and reporting of spatial data.</p></li>
+<li><p><a class="reference external" href="http://data.europa.eu/eli/dir/2000/60/2014-11-20">Bathing waters are protected areas under the Water Framework Directive</a> [Article 6 and Annex IV.1 (iii) of the WFD]. An online register of the bathing waters reported by EU Member States is kept in the WISE <u><a class="reference external" href="http://dd.eionet.europa.eu/vocabulary/wise/WFDProtectedArea">WFDProtectedArea</a></u> vocabulary. For operational purposes, this register also includes bathing waters voluntarily reported by Albania and Switzerland. The register is also used to simplify the WFD reporting, avoiding the need to report the same information twice.</p></li>
+<li><p>The reporting of the classification and quality status of each bathing water [Article 5 of the BWD] and of the monitoring calendar and results for each bathing season [Article 3 of the BWD] takes place annually, until the 31<sup>st</sup> of December. Information about the abnormal situations, short-term pollution events, etc., is provided in the same reporting.</p></li>
+<li><p><a class="reference external" href="http://cdr.eionet.europa.eu/">From 2019 onwards, the bathing water data are delivered to the EIONET Central Data Repository (CDR)</a> according to the revised data model for the following reporting obligations:</p>
+<ul class="simple">
+<li><p><u><a class="reference external" href="https://rod.eionet.europa.eu/obligations/788">Bathing Water Directive - Identification of Bathing Areas</a></u> [Article 13(2)]</p></li>
+<li><p><u><a class="reference external" href="https://rod.eionet.europa.eu/obligations/787">Bathing Water Directive - Monitoring and Classification of Bathing Waters</a></u> [Article 13(1)]</p></li>
+</ul>
+</li>
+<li><p>The data model has 4 data sets (Figure 1) that are described in the present document.</p></li>
+</ol>
+<figure class="align-center" id="id2">
+<span id="figure-1"></span><pre  class="mermaid">
+        ---
+config:
+  layout: dagre
+  theme: neutral
+  flowchart:
+   subGraphTitleMargin:
+     top: 10
+     bottom: 35
+---
+flowchart LR
+    subgraph MC[&quot;Identification of Bathing&lt;br/&gt;Areas - 2019&lt;br/&gt; &quot;]
+        direction TB
+        C[&quot;Characterisation&quot;]
+        SP[&quot;SeasonalPeriod&quot;]
+        MR[&quot;MonitoringResult&quot;]
+    end
+
+    subgraph ID[&quot;Identification of Bathing Areas - 2019&quot;]
+        direction TB
+        BW[&quot;Bathing Water&lt;br/&gt;spatial data&quot;]
+    end
+
+    C -- &quot;1 ──── 1&quot; --&gt; BW
+    SP -- &quot;1..n ──── 1&quot; --&gt; BW
+    MR -- &quot;n ──── 1&quot; --&gt; BW
+
+    classDef default fill:white,stroke:#000;
+    </pre><figcaption>
+<p><span class="caption-number">Figure 1 </span><span class="caption-text">BWD data model diagram.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="monitoring-and-classification-of-bathing-waters">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Monitoring and Classification of Bathing Waters</a><a class="headerlink" href="#monitoring-and-classification-of-bathing-waters" title="Link to this heading">#</a></h2>
+<section id="characterisation-table">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Characterisation table</a><a class="headerlink" href="#characterisation-table" title="Link to this heading">#</a></h3>
+<p>The Characterisation table describes: the quality status of each bathing water; the group that it belongs to, if applicable; and any geographical constraints that may apply (see Table 1).</p>
+<div class="pst-scrollable-table-container"><span id="table-1"></span><table class="table" id="id3">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">. Bathing water classification table (Characterisation).</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Datatype</p></th>
+<th class="head"><p>Reporting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>season</p></td>
+<td><p>Year(YYYY)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Year of the bathing season.<br>The year of the bathing season will typically be the year of the reporting exercise.<br>Contact <a class="reference external" href="mailto:bwd&#46;helpdesk&#37;&#52;&#48;eionet&#46;europa&#46;eu">bwd<span>&#46;</span>helpdesk<span>&#64;</span>eionet<span>&#46;</span>europa<span>&#46;</span>eu</a> for assistance if you require the<br>re-submission of data deliveries forprevious bathingwaters seasons.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bathingWaterIdentifier</p></td>
+<td><p>String(42)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Unique identifier of the bathing water.<br>Must be a valid bathing water identifier in the WFDProtectedArearegistry.<br>New bathing water identifiers must be reported under “Bathing Water Directive-<br>Identification of Bathing Waters-2019”. Contact <a class="reference external" href="mailto:bwd&#46;helpdesk&#37;&#52;&#48;eionet&#46;europa&#46;eu">bwd<span>&#46;</span>helpdesk<span>&#64;</span>eionet<span>&#46;</span>europa<span>&#46;</span>eu</a><br>for support ifyou need to report additional bathingwater identifiers.</p></td>
+</tr>
+<tr class="row-even"><td><p>groupIdentifier</p></td>
+<td><p>String(42)</p></td>
+<td><p>Conditional</p></td>
+<td><p>Unique identifier of the group of bathing waters. If the bathing water belongs to a<br>group, thegroupIdentifiermust be reported. In accordance with Article 4.5 of the<br>BWD, the group must have at least two bathing waters that are contiguous, received<br>similar assessments and have profiles that identify common risk factors (or the<br>absence thereof).<br>Samples collected in the group of bathing waters will be used for the assessment of<br>the bathing water quality in each of the bathing waters.<br>The identifier must follow the syntax rules set for the WISE identifiers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>qualityClass</p></td>
+<td><p>BWDStatus</p></td>
+<td><p>Mandatory</p></td>
+<td><p>National bathing water quality classification. According to Annex I and Annex II of the<br>BWD, the quality status calculation is based on percentile evaluation. Standards are<br>separate for inland waters and for coastal and transitional waters.  See the<br>description of the codes in Table 2.</p></td>
+</tr>
+<tr class="row-even"><td><p>geographicalConstraint</p></td>
+<td><p>Boolean</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Information on whether the bathing water is situated in a region subject to special<br>geographical constraints in accordance with Annex IV of BWD. This may be for<br>example applied to distant locations such as remote islands or separation created by<br>a natural barrier such as a mountain range. If there are special geographical<br>constraints, theremarkselement must describe them.</p></td>
+</tr>
+<tr class="row-odd"><td><p>link</p></td>
+<td><p>link</p></td>
+<td><p>Optional</p></td>
+<td><p>Hyperlink to document or web pages with the bathing water profile established in<br>accordance with Article 6 and Annex III of BWD. Only resolvable URLs are accepted<br>(i.e. no “broken” links).<br>Note that thelinkelement also exists in the spatial data table. Thelinkelement in the<br>Classification table allows Data Providers to update the URL without having to<br>resubmit the spatial data.</p></td>
+</tr>
+<tr class="row-even"><td><p>remarks</p></td>
+<td><p>String(max)</p></td>
+<td><p>Conditional</p></td>
+<td><p>Additional information on special geographical constrains, bathing water groups,<br>assigned quality class, bathing water profiles, hyperlinks to regional/national bathing<br>water portals etc. If there are special geographical constraints, theremarkselement<br>must describe them.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><span id="table-2"></span><table class="table" id="id4">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">. Bathingwaterqualitystatus vocabulary(BWDStatus).</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Not classified</p></td>
+<td><p>Bathingwaterqualitycannot be assessed and classified.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Excellent</p></td>
+<td><p>See Annex II (4) of BWD.<br>Bathing water quality status is ‘Excellent’ if: for inland waters, ( p95(IE) &lt;= 200 ) AND ( p95(EC) &lt;=<br>500 ); for coastal and transitional waters, ( p95(IE) &lt;= 100 ) AND ( p95(EC) &lt;= 250 )<br>Where p95(EC) is the 95-percentile evaluation of the concentration of Escherichia coli in cfu/100ml,<br>p95(IE)is the 95-percentile evaluation of the concentration of intestinal enterococci in cfu/100ml.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Good</p></td>
+<td><p>See Annex II (3) of BWD.<br>Bathing water quality status is ‘Good’ if: for inland waters ( p95(IE) &gt; 200 ) AND ( p95(IE) &lt;= 400 ))<br>OR (( p95(EC) &gt; 500 ) AND ( p95(EC) &lt;= 1000 )); for coastal and transitional waters ( p95(IE) &gt; 100 )<br>AND ( p95(IE) &lt;= 200 )) OR (( p95(EC) &gt; 250 ) AND ( p95(EC) &lt;= 500 ))<br>Where p95(EC) is the 95-percentile evaluation of the concentration of Escherichia coli in cfu/100ml,<br>p95(IE) is the 95-percentile evaluation of the concentration of intestinal enterococci in cfu/100ml.</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Sufficient</p></td>
+<td><p>See Annex II (2) of BWD.<br>Bathing water quality status is ‘Sufficient’ if: for inland waters ( p95(IE) &gt; 400 ) AND ( p90(IE) &lt;= 330<br>)) OR (( p95(EC) &gt; 1000 ) AND ( p90(EC) &lt;= 900 )) for coastal and transitional waters ( p95(IE) &gt; 200 )<br>AND ( p90(IE) &lt;= 185 )) OR (( p95(EC) &gt; 500 ) AND ( p90(EC) &lt;= 500 ))<br>Where p95(EC) is the 95-percentile evaluation of the concentration of Escherichia coli in cfu/100ml,<br>p90(EC) is the 90-percentile evaluation of the concentration of Escherichia coli in cfu/100ml, p95(IE)<br>is the 95-percentile evaluation of the concentration of intestinal enterococci in cfu/100ml, p90(IE) is<br>the 90-percentile evaluation of the concentration of intestinal enterococci in cfu/100ml.</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Poor</p></td>
+<td><p>See Annex II (1) of BWD.<br>Bathing water quality status is ‘Poor’ if: for inland waters ( p90(IE) &gt; 330 ) OR ( p90(EC) &gt; 900 ) for<br>coastal and transitional waters ( p90(IE) &gt; 185 ) OR ( p90(EC) &gt; 500 )<br>Where p90(EC) is the 90-percentile evaluation of the concentration of Escherichia coli in cfu/100ml,<br>p90(IE) is the 90-percentile evaluation of the concentration of intestinal enterococci in cfu/100ml.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="seasonalperiod-table">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">SeasonalPeriod table</a><a class="headerlink" href="#seasonalperiod-table" title="Link to this heading">#</a></h3>
+<p>For each bathing water, the duration of bathing season is reported in the SeasonalPeriod table (Table 3). Other events related to the bathing water quality or management, such as short-term pollution events, abnormal situations, bathing prohibition, or inaccessibility, are also reported using this table. Some of these periods could not be reported systematically in the old data model but are required for the clear assessment of quality status.</p>
+<p>More than one period type can be reported for the same bathing water and period. For example, both shortTermPollution and bathingProhibition can be reported for the same dates, in two rows.</p>
+<div class="pst-scrollable-table-container"><span id="table-3"></span><table class="table" id="id5">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">. Bathing water seasonal periods table (SeasonalPeriod)</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Datatype</p></th>
+<th class="head"><p>Reporting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>season</p></td>
+<td><p>Year(YYYY)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Year of the bathing season.<br>The year of the bathing season will typically be the year of the reporting exercise.<br>Contact <a class="reference external" href="mailto:bwd&#46;helpdesk&#37;&#52;&#48;eionet&#46;europa&#46;eu">bwd<span>&#46;</span>helpdesk<span>&#64;</span>eionet<span>&#46;</span>europa<span>&#46;</span>eu</a> for assistance if you require the<br>re-submission of data deliveries forprevious bathingwaters seasons.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bathingWaterIdentifier</p></td>
+<td><p>String(42)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Unique identifier of the bathing water.<br>Must be a valid bathingwater identifier in the WFDProtectedArearegistry.</p></td>
+</tr>
+<tr class="row-even"><td><p>periodType</p></td>
+<td><p>BWDPeriodType</p></td>
+<td><p>Mandatory</p></td>
+<td><p>One or more seasonal period can be reported for each bathing water, using<br>separate records. The ‘bathingSeason’ period must be reported for all active<br>bathingwaters. See Table 4 for further information.</p></td>
+</tr>
+<tr class="row-odd"><td><p>startDate</p></td>
+<td><p>Date(YYYY-MM-DD)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Start date (YYYY-MM-DD) of the seasonal period.<br>For some period types if thestartDateis unknown or is yet undetermined, the<br>conventional value ‘9999-12-31’ should be reported.<br>Note thatstartDateandendDatecannot both be set to ‘9999-12-31’.</p></td>
+</tr>
+<tr class="row-even"><td><p>endDate</p></td>
+<td><p>Date(YYYY-MM-DD)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>End date (YYYY-MM-DD) of the seasonal period.<br>For some period types if theendDateis unknown or is yet undetermined, the<br>conventional value ‘9999-12-31’ should be reported.<br>Note thatstartDateandendDatecannot both be set to ‘9999-12-31’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>managementMeasures</p></td>
+<td><p>String(max)</p></td>
+<td><p>Conditional</p></td>
+<td><p>Description of significant management measures taken in the scope of reported<br>seasonal period (see Table 4). Additional information must be reported in the<br>managementMeasureselement for allperiod types except ‘bathingPeriod’.</p></td>
+</tr>
+<tr class="row-even"><td><p>remarks</p></td>
+<td><p>String(max)</p></td>
+<td><p>Optional</p></td>
+<td><p>Additional information applicable to the seasonalperiod.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><span id="table-4"></span><table class="table" id="id6">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">. Bathingwater seasonal period type vocabulary(BWDPeriodType).</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bathingSeason</p></td>
+<td><p>Bathing<br>season period</p></td>
+<td><p>The bathing season period is necessary for the assessment and must be reported annually for each<br>operating bathing water.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>For each bathing water, one and only one ‘bathingSeason’ period must be reported, except if the<br>bathing water has been ‘delisted’ (see below).<br>The beginning and the end of the bathing season must be reported in thestartDateandendDate<br>elements. The duration of the bathing season is determined with the start and end dates inclusive.<br>Additional information about the bathing season and the bathing water management can be reported in<br>themanagementMeasureselement. This includes the description of significant management measures<br>(cleaning, observing and additional monitoring, preventing access, plans and programmes of measures<br>to prevent bathers’ exposure to pollution and reduce the risk of different types of pollution etc.);<br>information to the public (media, newspapers, internet, television, press releases, easy accessible place<br>in the vicinity of bathing water for actively and promptly disseminating the information to public such as<br>information points, posters, panels, signs, boards, national reports and other publications etc.); risk<br>assessment reports; and other information associated with overall bathing water management.<br>(Note: In theprevious data model, this information was reported in the Bathing seasontable.)</p></td>
+</tr>
+<tr class="row-even"><td><p>shortTermPollution</p></td>
+<td><p>Short term<br>pollution<br>period</p></td>
+<td><p>Period of short-term pollution during the bathing season.<br>Short-term pollution means microbiological contamination that has clearly identifiable causes, is not<br>normally expected to affect bathing water quality for more than approximately 72 hours after the<br>bathing water quality is first affected and for which the competent authority has established procedures<br>to predict and deal with.<br>Applicable to bathing waters where one or more short-term pollution events have occurred.<br>For each bathing water, zero or more non-overlapping ‘shortTermPollution’ periods can be reported<br>(using separate records).<br>The beginning and the end of the short-term pollution event must be reported in thestartDateand<br>endDateelements, so that the monitoring samples taken during short-term pollution events can be<br>correctly disregarded during the quality assessment (Article 3.6 of the BWD).<br>Additional information must be reported in themanagementMeasureselement. This includes: the<br>causes of the specific short-term pollution event (e.g. conditions likely to lead to short-term pollution<br>such as storms, sewage overflows etc.) and the management measures that were taken (e.g.<br>surveillance, early warning systems, reducing pollution and corresponding impacts, prevent bathers’<br>exposure to pollution, information to public on media and on site, preventing access, observing and<br>additional monitoring).</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>(Note: In theprevious data model, this information was reported in theShort-term pollutiontable.)</p></td>
+</tr>
+<tr class="row-even"><td><p>abnormalSituation</p></td>
+<td><p>Abnormal<br>situation<br>period</p></td>
+<td><p>Event or combination of events affecting the bathing water quality at the location concerned and not<br>expected to occur on average more than once every four years (Article 2.9 of the BWD).<br>Applicable to bathing waters where one or more abnormal situations have occurred.<br>For each bathing water, zero or more non-overlapping ‘abnormalSituation’ periods can be reported<br>(using separate records).<br>The beginning and the end of the abnormal situation event must be reported in thestartDateand<br>endDateelements, so that the suspension of the monitoring calendar can be taken into account.<br>However, new samples must be taken as soon as possible after the end of the abnormal situation to<br>replace samples that are missing due to abnormal situations (Article 3.7 of the BWD).<br>Additional information must be reported in themanagementMeasureselement. This includes the<br>causes of specific abnormal situation (e.g. flood, drought) and the management measures that were<br>taken (e.g. reducing pollution and corresponding impacts, prevent bathers’ exposure to pollution,<br>information to public on media and on site, preventing access, observing and additional monitoring).<br>(Note: In theprevious data model, this information was reported in the Abnormal situationstable.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>qualityChanges</p></td>
+<td><p>Quality<br>changes<br>period</p></td>
+<td><p><br>Period where such changes have occurred that are likely to affect the classification of the bathing water<br>(Article 4.4 of the BWD). Applicable only to bathing waters where such changes have occurred.<br>For each bathing water, zero or more ‘qualityChanges’ period can be reported.<br>The beginning and the end of the period must be reported in thestartDateandendDateelements,<br>because the quality assessment will be based solely on the samples taken after the quality changes<br>occurred (Article 4.4 of the BWD). If the changes likely to affect the classification of the bathing water do<br>not have a known date, the conventional value of ‘9999-12-31’ should be given as astartDate. If the<br>changes have not finished by the time of the annual reporting, theendDatevalue should be set to the<br>conventional value ‘9999-12-31’. In this case, theendDatevalue should be reported in the next annual<br>data reporting or resubmitted to CDR as soon as the value is known.<br>The description of changes that may affect bathing water quality must be reported in<br>managementMeasureselement. For example: implementing UWWTD with construction of new UWWT<br>plants or upgrading of existing wastewater treatment, reducing sewer overflow, rainwater reservoirs<br>and reservoir conduits that can store wastewater until there is space again in the sewerage system,<br>measures to restrict the large number of resting dogs, birds and other animals on the beach, etc.<br>(Note: In the previous data model, this information was reported in the Changeselement of the Bathing<br>season table.)</p></td>
+</tr>
+<tr class="row-even"><td><p>bathingProhibition</p></td>
+<td><p>Bathing<br>prohibition<br>period</p></td>
+<td><p>Temporary or permanent bathing prohibition period.<br>Applicable to bathing waters where bathing was prohibited for part of the bathing season (temporary<br>bathing prohibition), or for the entire season (permanent bathing prohibition), due to low water quality.<br>When a bathing water is subject to prohibition or advice against bathing to prevent the bathers’<br>exposure to pollution, it should be sampled and classified. The prohibition can be removed only when<br>the bathing is again assessed as safe.<br>For each bathing water, zero or more non-overlapping ‘bathingProhibition’ periods can be reported<br>(using separate records).<br>The beginning and the end of the period must be reported in thestartDateandendDateelements.<br>A permanent bathing prohibition lasts at least one entire bathing season (Article 2 of the BWD): the<br>startDateshould be equal to or earlier than the start date of the bathing season; and theendDate<br>should be equal to or later than the end date of the bathing season.<br>If a bathing water is classified as ‘poor’ for five consecutive years, a permanent bathing prohibition or<br>permanent advice against bathing shall be introduced. However, a Member State may introduce a<br>permanent bathing prohibition or permanent advice against bathing before the end of the five-year<br>period if it considers that the achievement of ‘sufficient’ quality would be infeasible or<br>disproportionately expensive. (Article 5 of BWD).<br>Whenever a permanent bathing prohibition or permanent advice against bathing is introduced, the area<br>concerned is no longer a bathing water. Member States shall ensure that such information is actively<br>disseminated and promptly made available during the bathing season (Article 12 of BWD).<br>The description of management measures must be reported inmanagementMeasureselement,<br>together with information on the prohibition/advice against bathing. This may include measures to<br>prevent, reduce or eliminate the causes of pollution, identification of the causes and reasons for the<br>failure to achieve ‘sufficient’ quality status, measures to prevent, reduce or eliminate the causes of<br>pollution and information of alerting the public and informing them of the causes of the pollution<br>(Article 5.4 of BWD).</p></td>
+</tr>
+<tr class="row-odd"><td><p>inaccessible</p></td>
+<td><p>Inaccessibility<br>period</p></td>
+<td><p>Period when the bathing water was inaccessible for bathers for part or an entire season due to reasons<br>not associated to bathing water quality (for example: dangerous access to the bathing water because of<br>erosion, damaged infrastructure surrounding the bathing water, engineering/construction works,<br>reduction in water levels, administrative/legal issues).<br>For each bathing water, zero or more non-overlapping ‘inaccessible’ periods can be reported (using<br>separate records).<br>The beginning and the end of the period must be reported in thestartDateandendDateelements.<br>The description of management measures must be reported inmanagementMeasureselement,<br>together with information on the inaccessibility reasons.<br>(Note: In the previous data model, this information was reported in the Closedelement of the Identified<br>bathing waters table.)</p></td>
+</tr>
+<tr class="row-even"><td><p>delisted</p></td>
+<td><p>Delisted<br>bathing water</p></td>
+<td><p>A former bathing water (i.e. a bathing water that has been reported in previous seasons) must be<br>’delisted’ if it is no longer considered a bathing water due to a reduced number of bathers or to other<br>factors_not related to the bathing water quality._Does not include bathing prohibitions nor inaccessibility.<br>The value ‘delisted’must notbe used for situations when there there was a permanent bathing<br>prohibition or permanent advice against bathing: those cases must be reported using the<br>’bathingProhibition’ code. The value ‘delisted’must notbe used for situations when a bathing water is<br>inaccessible to bathers but is still part of the official bathing water list: those cases must be reported<br>using the ‘inacessible’ code.<br>For each former bathing water, zero or one ‘delisted’ periods can be reported.<br>Two cases are possible:<br>1) If the bathing water was delisted at the end of the current season, then report the all the normal<br>information (characterisation with the quality class, bathing season period, and monitoring results),<br>and include a seasonal period with periodType =  ‘delisted’ and a start date after the end of the<br>bathing season. No additional reporting is be expected in future data calls.<br>2) If the bathing water was delisted before the current season, report only the characterisation with<br>qualityClass = 0 and a seasonal period with periodType =  ‘delisted’. No additional reporting is<br>expected.<br>The date when the former bathing water was delisted must be reported in thestartDate.The date of<br>delisting a bathing water has to take place at least one day after other reported periods (e.g.<br>bathingPeriod) ended. TheendDateelement should have the conventional value ‘9999-12-31’ that is<br>used for indeterminate or unknown dates.<br>The description of reasons for delisting the bathing water must be reported inmanagementMeasures<br>element.</p></td>
+</tr>
+<tr class="row-odd"><td><p>cyanobacteriaBloom</p></td>
+<td><p>Cyanobacteri<br>a bloom<br>period</p></td>
+<td><p>Period when cyanobacteria proliferation occurred during the bathing season.<br>According to Article 2 of the BWD, cyanobacterial proliferation means an accumulation of cyanobacteria<br>in the form of a bloom, mat or scum. Appropriate monitoring should be carried and adequate<br>management measures should be taken when potential for cyanobacterial proliferation has been<br>indicated (Article 8 of the BWD).<br>Applicable to bathing waters where cyanobacteria blooms have been noted.<br>For each bathing water, zero or more non-overlapping ‘cyanobacteriaBloom’ periods can be reported<br>(using separate records).<br>The beginning and the end of the period must be reported in the startDate and endDate elements.<br>The description of management measures must be reported in managementMeasures element,<br>together with other relevant information (e.g. causes of cyanobacteria bloom).</p></td>
+</tr>
+<tr class="row-even"><td><p>other</p></td>
+<td><p>Other period</p></td>
+<td><p>Other periods/events associated with overall bathing water management.<br>For each bathing water, zero or more non-overlapping ‘other’ periods can be reported (using separate<br>records).<br>The beginning and the end of the period must be reported in thestartDateandendDateelements.<br>The description of the event must be reported inmanagementMeasureselement.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="monitoringresult-table">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">MonitoringResult table</a><a class="headerlink" href="#monitoringresult-table" title="Link to this heading">#</a></h3>
+<p>The MonitoringResult table contains the results of the monitoring of intestinal enterococci and <em>Escherichia coli</em> .</p>
+<div class="pst-scrollable-table-container"><span id="table-5"></span><table class="table" id="id7">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">. Bathing water monitoringnresults table (Monitoring Result).</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Data type</p></th>
+<th class="head"><p>Reporting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>season</p></td>
+<td><p>Year(YYYY)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Year of the bathing season.<br>The year of the bathing season will typically be the year of the<br>reporting exercise.<br>Contact <a class="reference external" href="mailto:bwd&#46;helpdesk&#37;&#52;&#48;eionet&#46;europa&#46;eu">bwd<span>&#46;</span>helpdesk<span>&#64;</span>eionet<span>&#46;</span>europa<span>&#46;</span>eu</a> for assistance if you<br>require the re-submission of data deliveries for previous<br>bathingwaters seasons.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bathingWaterIdentifier</p></td>
+<td><p>String (42)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Unique identifier of the bathing water.<br>Must be a valid bathing water identifier in the<br>WFDProtectedArea registry.</p></td>
+</tr>
+<tr class="row-even"><td><p>sampleDate</p></td>
+<td><p>Date (YYYY-MM-DD)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Sampling date (YYYY-MM-DD).<br>All samples have to be taken within the reported bathing<br>season, except for pre-season samples (see Table 6) or samples<br>taken to replace samples missing from the pre-defined<br>monitoring calendar due to justified reasons (e.g. short-term<br>pollution or abnormal situation at the end of the season).<br>A monitoring calendar (i.e. a pre-fixed sampling plan) must be<br>established for each bathing water before the start of the<br>season.<br>The monitoring calendar is implemented when the interval<br>between samples does not exceed one month (Article 3.4 of<br>the BWD), the pre-season sample is taken, and no fewer than<br>four samples are analysed per bathing season.<br>Since the sampling must take place no later than four days<br>after the date specified in the monitoring calendar (Article 3.4),<br>the interval between two samples must not exceed one month<br>+ four days and the interval between three consecutive<br>samples should not exceed 66 days. Higher intervals are<br>tolerated in case of abnormal situations (Article 4.7).<br>Three samples are sufficient if the bathing season duration<br>does not exceed eight weeks or if the bathing water is situated<br>in a region subject to special geographical constraints (Annex<br>IV, paragraph 2 of the Directive).<br>Up to two samples per sampling date can be taken in different<br>points of large bathing water with the aim of ensuring the<br>representativeness of the samples. Samples for previous<br>bathing seasons can be reported in order to assess bathing<br>water accordingto Annex II of the Directive.</p></td>
+</tr>
+<tr class="row-odd"><td><p>intestinalEnterococciValue</p></td>
+<td><p>Integer</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Measured concentration of intestinal enterococci per sample in<br>”colony forming unit” per 100 ml (CFU/100ml).<br>If the observed value was zero or below the limit of detection,<br>then set the reported value to the limit of detection, and set<br>the flag to intestinalEnterococciStatus =<br>’limitOfDetectionValue’.<br>If the observation is missing, then set the reported value to<br>zero, and set the flag to intestinalEnterococciStatus =<br>’missingValue’.<br>For observed values above 185 for coastal bathing waters, or<br>above 330 for inland bathing waters, it is recommended to<br>confirm that the reported value is correct by setting<br>intestinalEnterococciStatus = ‘confirmedValue’.</p></td>
+</tr>
+<tr class="row-even"><td><p>escherichiaColiValue</p></td>
+<td><p>Integer</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Measured concentration of_Escherichia coli_per sample in<br>”colony forming unit” per 100 ml (CFU/100ml).<br>If the observed value was zero or below the limit of detection,<br>then set the reported value to the limit of detection, and set<br>the flag to escherichiaColiStatus = ‘limitOfDetectionValue’<br>If the observation is missing, then set the reported value to<br>zero, and set the flag to escherichiaColiStatus = ‘missingValue’<br>For observed values above 500 for coastal bathing waters, or<br>above 900 for inland bathing waters, it is recommended to<br>confirm that the reported value is correct by setting<br>escherichiaColiStatus = ‘confirmedValue’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>sampleStatus</p></td>
+<td><p>BWDSampleStatus</p></td>
+<td><p>Conditional</p></td>
+<td><p>Information regarding missing samples, samples collected<br>outside the bathing season, samples collected during short-<br>term pollution events, etc. This element is not required for<br>”normal” samples - i.e. for samples collected during the bathing<br>season, under normal bathing water quality conditions, and<br>according to the predefined monitoring calendar. See Table 6<br>for a description of the cases where the reporting the sample<br>status is mandatory.<br>If more than one value is applicable, use the hierarchy below to<br>select the value that should be reported:<br>1 - missingSample (highest importance)<br>2 - confirmationSample<br>3 - shortTermPollutionSample<br>4 - replacementSample<br>5 -preSeasonSample (lowest importance)</p></td>
+</tr>
+<tr class="row-even"><td><p>intestinalEnterococciStatus</p></td>
+<td><p>BWDObservationStatus</p></td>
+<td><p>Conditional</p></td>
+<td><p>Information regarding missing values, values below the limit of<br>detection, or exceptionally high values.<br>See Table 6 for a description of the cases where it is mandatory<br>to the report the observation status for intestinal enterococci<br>observations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>escherichiaColiStatus</p></td>
+<td><p>BWDObservationStatus</p></td>
+<td><p>Conditional</p></td>
+<td><p>Information regarding missing values, values below the limit of<br>detection, or exceptionally high values.<br>See Table 6 for a description of the cases where it is mandatory<br>to the report the observation status for_Escherichia coli_<br>observations.</p></td>
+</tr>
+<tr class="row-even"><td><p>remarks</p></td>
+<td><p>String(max)</p></td>
+<td><p>Optional</p></td>
+<td><p>Additional information regarding preventing sampling, short-<br>term pollution samples, replacement samples, pre-season<br>samples, missing samples etc. should be provided within this<br>element. Other information regarding specific bathing water<br>sample can be also entered into this field when applicable.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><span id="table-6"></span><table class="table" id="id8">
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">. Bathingwater sample status(BWDSampleStatus).</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>missingSample</p></td>
+<td><p>Missing<br>sample</p></td>
+<td><p>Status flag to confirm that both of the required parameters have not been<br>sampled/measured/reported. If only one of the two parameters is missing, report this under<br>intestinalEnterococciStatus or escherichiaColiStatus, respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p>confirmationSample</p></td>
+<td><p>Confirmation<br>Sample</p></td>
+<td><p>Status flag to confirm that the sample is a confirmation sample. (In the event of short-term<br>pollution, one additional sample is to be taken to confirm that the incident has ended. This<br>sample is not part of the set of bathing water quality data.)<br>This sample must be reported on the last day of short-term pollution.<br>Additional information regardingthe sample can be reported inremarkselement.</p></td>
+</tr>
+<tr class="row-even"><td><p>preSeasonSample</p></td>
+<td><p>Pre-season<br>sample</p></td>
+<td><p>Status flag to confirm that corresponding sample is a pre-season sample (sample taken<br>shortly before season start).</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>The practice of using a 10-day interval before the start of the bathing season has been<br>endorsed for a pre-season sample. The validity of samples taken before the 10-day period will<br>be accepted if the general interval between samples is satisfied. If bathing water operates the<br>whole year (e.g. in case of overseas territories), the pre-season sample concept is not<br>applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>Additional information regardingthe sample can be reported inremarkselement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>shortTermPollutionSample</p></td>
+<td><p>Short-term<br>pollution<br>sample</p></td>
+<td><p>Status flag to confirm that the sample is affected by a short-term pollution and to be<br>disregarded from the assessment dataset.<br>Samples taken during short-term pollution may be disregarded from quality assessment<br>dataset in accordance with Article 3.6 of BWD.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>Additional information regardingthe sample can be reported inremarkselement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>replacementSample</p></td>
+<td><p>Replacement<br>sample</p></td>
+<td><p>Status flag to confirm that corresponding sample is an additional sample taken no later than<br>seven days after the end of the short-term pollution in order to substitute a disregarded<br>sample taken within short-term pollution event (Annex IV of BWD). Additional information<br>regardingthe sample can be reported inremarkselement.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><span id="table-7"></span><table class="table" id="id9">
+<caption><span class="caption-number">Table 7 </span><span class="caption-text">. Bathingwater observation status vocabulary(BWDObservationStatus).</span><a class="headerlink" href="#id9" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>missingValue</p></td>
+<td><p>Missing value</p></td>
+<td><p>Status flag to confirm that a specific observation value is missing.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>The flag can be used in theintestinalEnterococciValueelement and/or in the<br>escherichiaColiValueelement. Additional explanations regarding the value can be provided in<br>theremarkselement.</p></td>
+</tr>
+<tr class="row-even"><td><p>confirmedValue</p></td>
+<td><p>Confirmed<br>value</p></td>
+<td><p>Status flag to confirm that the reported observation value is correct. It is not necessary to<br>apply this flag to all valid records: it is intended for extreme values or for other special cases<br>where confirmation is needed or relevant.<br>The flag can be used in theintestinalEnterococciValueelement and/or in the<br>escherichiaColiValueelement. Additional explanations regarding the value can be provided in<br>theremarkselement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>limitOfDetectionValue</p></td>
+<td><p>Limit of<br>detection<br>value</p></td>
+<td><p>Status flag to inform that a specific observed value was below the limit of detection, and<br>therefore the value reported is the limit of detection.<br>The flag can be used in theintestinalEnterococciValueelement and/or in the<br>escherichiaColiValueelement. Additional explanations regarding the value can be provided in<br>theremarkselement.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="identification-of-bathing-waters">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Identification of Bathing Waters</a><a class="headerlink" href="#identification-of-bathing-waters" title="Link to this heading">#</a></h2>
+<p>According to the Article 13(1) of the BWD, Member States report “annually before the start of the bathing season of all waters identified as bathing waters, including the reason for any change compared to the preceding year”.</p>
+<p>To simplify the reporting, the spatial data set needs to be reported only once. If there are no changes to the bathing waters, it is not necessary to report it in subsequent years. If there are changes, the full data set should be resubmitted, with the appropriate updates to the modified bathing waters and/or the new bathing waters.</p>
+<p>The Guidance on the reporting of spatial data to the Water Information System for Europe are available on <a class="reference external" href="https://cdr.eionet.europa.eu/help/WFD/WFD_780_2022/GISGuidance/WISE_GIS_Guidance.pdf">the following link.</a></p>
+<section id="protected-areas-under-the-water-framework-directive">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">Protected Areas under the Water Framework Directive</a><a class="headerlink" href="#protected-areas-under-the-water-framework-directive" title="Link to this heading">#</a></h3>
+<p>Bathing waters are protected areas under the Water Framework Directive (Article 6 and Annex IV of the <u><a class="reference external" href="http://data.europa.eu/eli/dir/2000/60/oj">WFD). The register of WFD protected areas identifiers is kept in the WISE WFDProtectedArea vocabulary.</a></u></p>
+<p>In accordance with the principle “report once, use many times”, the bathing waters reported under the BWD annual reporting do not need to be reported under WFD (ENV 2016, pg.4).</p>
+<p><em>The annual reporting under Bathing Water Directive 2006/7/EC (…) requires the identification of bathing waters by providing a point (longitude and latitude). As optional element, the WFD code and name of the surface water body and the River Basin District information are provided for each bathing water site (…). If Member States have delineated bathing water areas and these are spatially different from WFD water bodies (or are even delineated outside WFD water bodies), they can report this information using the GML ProtectedArea schema under the WFD. As described in the GIS guidance and quoted above, the attribute ‘zoneType’ should be ‘bathingWaters’. The reporting of this spatial information is optional.</em></p>
+<p>In practice, the bathing waters reported under BWD will be integrated into the WFD reference spatial datasets (together with information reported under other reporting flows, such as UWWTD or WFD). <a class="reference external" href="http://dd.eionet.europa.eu/vocabulary/wise/WFDProtectedArea">The identifiers of the bathing waters will be integrated into the WISE WFDProtectedArea register, and can be</a> referenced and reused both in BWD and in other data flows.</p>
+<p>To facilitate the reuse of the information in WISE, the reporting of the bathing waters is aligned with the WFD Protected Areas reporting and uses the same data model.</p>
+<p>This also facilitates the reuse of the data in the scope of the INSPIRE priority data sets, since the WFD spatial <a class="reference external" href="https://inspire.ec.europa.eu/id/document/tg/am">data model follows the requirements of the INSPIRE Area Management/Restriction/Regulation Zones and</a> <u><a class="reference external" href="https://inspire.ec.europa.eu/id/document/tg/am">Reporting Units</a></u> theme.</p>
+</section>
+<section id="coordinate-reference-systems">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">Coordinate reference systems</a><a class="headerlink" href="#coordinate-reference-systems" title="Link to this heading">#</a></h3>
+<p>The spatial data sets must be provided in one of the following coordinate reference systems (CRS):</p>
+<ul class="simple">
+<li><p>ETRS89-GRS80 (urn:ogc:def:crs:EPSG::4258)</p></li>
+<li><p>ETRS89-LAEA (urn:ogc:def:crs:EPSG::3035)</p></li>
+<li><p>WGS 84 (urn:ogc:def:crs:EPSG::4326)</p></li>
+</ul>
+<p>The geometry of spatial objects should be reported in the ETRS89-GRS80 geodetic coordinate system (urn:ogc:def:crs:EPSG::4258). For areas outside the scope of ETRS89, such as overseas territories, WGS 84 (urn:ogc:def:crs:EPSG::4326) must be used.</p>
+<p>The geometry of spatial objects may also be reported in the ETRS89-LAEA projected coordinate system (urn:ogc:def:crs:EPSG::3035). Again, an exception applies for areas outside the scope of ETRS89, where the geodetic coordinate system WGS 84 (urn:ogc:def:crs:EPSG::4326) must be used.</p>
+<section id="projection-metadata-files-prj">
+<h4>Projection metadata files (.prj)<a class="headerlink" href="#projection-metadata-files-prj" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Valid projection metadata files (.prj) for the <em>shapefile</em> format are provided below:For ETRS89-GRS80 (urn:ogc:def:crs:EPSG::4258)</p>
+<ul>
+<li><p>GEOGCS[“ETRS89”,DATUM[“D_ETRS_1989”,SPHEROID[“GRS_1980”,6378137.0,298.257222101]],PRIMEM[“Greenwich”,0.0],UNIT[“Degree “,0.0174532925199433]]</p></li>
+</ul>
+</li>
+<li><p>For ETRS89-LAEA (urn:ogc:def:crs:EPSG::3035) PROJCS[“ETRS_1989_LAEA”,GEOGCS[“GCS_ETRS_1989”,DATUM[“D_ETRS_1989”,SPHEROID[“GRS_1980”,6378137.0,298.257222101]],PRI MEM[“Greenwich”,0.0],UNIT[“Degree”,0.0174532925199433]],PROJECTION[“Lambert_Azimuthal_Equal_Area”],PARAMETER[“False_Easti ng”,4321000.0],PARAMETER[“False_Northing”,3210000.0],PARAMETER[“Central_Meridian”,10.0],PARAMETER[“Latitude_Of_Origin”,52.0], UNIT[“Meter”,1.0]]</p></li>
+<li><p>For WGS 84 (urn:ogc:def:crs:EPSG::4326) GEOGCS[“GCS_WGS_1984”,DATUM[“D_WGS_1984”,SPHEROID[“WGS_1984”,6378137.0,298.257223563]],PRIMEM[“Greenwich”,0.0],UNI T[“Degree”,0.0174532925199433]]</p></li>
+</ul>
+</section>
+</section>
+<section id="data-exchange">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">Data exchange</a><a class="headerlink" href="#data-exchange" title="Link to this heading">#</a></h3>
+<section id="character-encoding">
+<h4>Character encoding<a class="headerlink" href="#character-encoding" title="Link to this heading">#</a></h4>
+<p>The character encoding for all data must be UTF-8.</p>
+</section>
+<section id="file-formats">
+<h4>File formats<a class="headerlink" href="#file-formats" title="Link to this heading">#</a></h4>
+<p>The spatial data sets must be reported using GML files. Data Providers may prepare the data using the <em>shapefile</em> format. <em>Shapefile</em> templates are available, and a <em>shapefile</em> to GML conversion tool is also available in the envelope itself. Users can either upload the GML file directly to the envelope or use the SHP to GML converter tool available in the envelope itself (see “Upload and convert file” tool).</p>
+<p>Some restrictions were adopted in the schemas to allow a similar description of the data sets regardless of the file format (GML or <em>shapefile</em> ). For example, each type of geometry is reported in a separate data file (due to the limitations of the <em>shapefile</em> format).</p>
+<p><a class="reference external" href="https://cdr.eionet.europa.eu/help/BWD/">See the BWD help website</a> or further information.</p>
+</section>
+<section id="shapefile-format">
+<h4>Shapefile format<a class="headerlink" href="#shapefile-format" title="Link to this heading">#</a></h4>
+<p><em>Shapefile</em> <a class="reference external" href="http://cdr.eionet.europa.eu/help/BWD/BWD_788">templates are provided in the BWD help page. The templates must be used when preparing the</a> data and using the conversion tools from <em>shapefile</em> to GML. Once a new <em>Identification of Bathing Waters</em> envelope has been created in CDR, data provider may obtain the latest version of the dataset (applicable to the latest season) by clicking the “Add prefilled file(s)” button. The data provider may then download, update, and correct the data as needed.  See page 3, section “Downloading the prefilled files”, of the <u><a class="reference external" href="https://cdr.eionet.europa.eu/help/WFD/WFD_780_2022/GISGuidance/WISE_Reportnet2_Guidance.pdf">Reportnet2 CDR Guidance for detailed instructions.</a></u></p>
+<p><em>Shapefiles</em> must have the three structural files (*.shp, *.shx and *.dbf) and the *.prj and *.cpg files. <em>Shapefiles</em> without the *.prj projection file (or with an incorrect definition of the coordinate system) will not be processed by the conversion tools. The *.cpg file is also mandatory as it explicitly identifies the character encoding used in the *.dbf file. Remember that the mandatory encoding is UTF-8.</p>
+<p><em>Shapefiles</em> with different fields in the attribute table will not be processed. This includes: additional fields, different field names or different field types. Note that the field names in a <em>shapefile</em> must have a maximum of 10 characters, so a “short” version of the GML names was defined for the <em>shapefile</em> templates (see the “Quick Reference Card” in page 2).</p>
+<p>The DBF format used in the <em>shapefile</em> attribute table does not support NULL values (i.e. there is no difference between a NULL string and an empty string, or between a NULL value and a zero value). Also, the structure of the table is fixed for all records (i.e. even if an optional attribute is not provided or is not applicable to a given record). To circumvent these limitations, Data Providers are requested to explicitly provide the conventional null values depending on the field type:</p>
+<ul class="simple">
+<li><p>Use ‘NotApplicable’ for string fields;</p></li>
+<li><p>Use -9999 for numeric fields;</p></li>
+<li><p>Use 9999-12-31 for date fields.</p></li>
+</ul>
+<p>The DBF format has a maximum length of 254 characters for string fields. Be aware of this limitation.</p>
+</section>
+</section>
+<section id="data-submission-and-resubmission">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">Data submission and resubmission</a><a class="headerlink" href="#data-submission-and-resubmission" title="Link to this heading">#</a></h3>
+<p>Data must be uploaded in the Reportnet Central Data Repository (CDR).</p>
+<p>For Data Providers reporting under BWD, collections have already been created in CDR for the reporting of spatial data:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://cdr.eionet.europa.eu/">https://cdr.eionet.europa.eu/</a> <em>{country_code}</em> /eu/bwd/bwd_788/</p></li>
+</ul>
+<p>If data is resubmitted or updated, then complete data sets must be uploaded. Incomplete spatial data sets will not pass the referential integrity quality control and thus cannot be further processed.</p>
+<p><a class="reference external" href="mailto:bwd&#46;helpdesk&#37;&#52;&#48;eionet&#46;europa&#46;eu">Contact bwd<span>&#46;</span>helpdesk<span>&#64;</span>eionet<span>&#46;</span>europa<span>&#46;</span>eu if you require assistance with an update or resubmission<span>&#46;</span></a></p>
+</section>
+<section id="bwd-spatial-data-set">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">BWD spatial data set</a><a class="headerlink" href="#bwd-spatial-data-set" title="Link to this heading">#</a></h3>
+<section id="reporting-predecessors-and-successors">
+<h4>Reporting predecessors and successors<a class="headerlink" href="#reporting-predecessors-and-successors" title="Link to this heading">#</a></h4>
+<p>Predecessors are identified through their thematic identifiers, using two elements:</p>
+<ul class="simple">
+<li><p>predecessorsIdentifier which must contain a comma-separated list of the identifiers (thematicIdIdentifier) of the object(s) that have been deactivated/replaced by the presently reported object;</p></li>
+<li><p>predecessorsIdentifierScheme which must contain the identifiers’ scheme.</p></li>
+</ul>
+<p>These elements are conditional: predecessors must be reported if the current object is replacing something. For example, if bathing water ‘ZZ123’ is replacing previously reported bathing water ‘ZZ12’, then ‘ZZ12’ must be reported as predecessor of ‘ZZ123’.</p>
+<p>The <strong>wiseEvolutionType</strong> element explicitly states what type of event generated the object. This element is mandatory (even if there are no predecessors or successors to be reported).</p>
+<p>For BWD, the value of the wiseEvolutionType element is one of the following: ‘creation’, ‘deletion’, ‘aggregation’, ‘splitting’, ‘change’ ‘changeCode’, ‘changeBothAggregationAndSplitting’ and ‘noChange’.</p>
+<p>For more information see Table 9.</p>
+</section>
+<section id="reporting-re-identified-bathing-waters">
+<h4>Reporting re-identified bathing waters<a class="headerlink" href="#reporting-re-identified-bathing-waters" title="Link to this heading">#</a></h4>
+<p>In the WFD data flows, it is not possible to manually bring back European identifiers that were deprecated in the past. The appropriate reporting mechanism to re-establish continuity of the time series is to create a new European thematic identifier (thematicIdIdentifier) and report the deprecated identifier as a predecessor (to be noted that this only affects the European identifiers - all national INSPIRE IDs can remain unchanged). The value of wiseEvolutionType element should be ‘changeCode’.</p>
+<p>Bathing water and link to WFD SWBs (relatedZoneIdentifier)</p>
+<p>The alignment and simplification of electronic reporting under the WFD requires a minor change to BWD spatial data reporting. For countries reporting under both the WFD and the BWD, the <em>relatedZoneIdentifier</em> value – i.e., the surface water body (SWB) associated with each bathing water - should, where possible, be reported under the BWD only.</p>
+<p><em>relatedZoneIdentifier</em> values not reported under the BWD in the 2025 reporting cycle were aligned with WFD descriptive reporting where the proximity criterion was met and the <em>specialisedZoneType</em> of both the bathing water and the SWB belonged to the same water domain. The resulting BWD-SWB links are available in the latest version of the dataset which can be downloaded from CDR Reportnet 2 using the prefilled file tool, or requested from <u><a class="reference external" href="mailto:bwd&#46;helpdesk&#37;&#52;&#48;eionet&#46;europa&#46;eu">bwd<span>&#46;</span>helpdesk<span>&#64;</span>eionet<span>&#46;</span>europa<span>&#46;</span>eu<span>&#46;</span></a></u></p>
+<p>Bathing waters identified for the 2026 bathing season should be assigned to WFD SWBs reported under the third WFD RBMP reporting obligation. These links should be established within the same water domain. For example, a lake bathing water may be linked to a river surface water body if both are located within the same catchment. <u><a class="reference external" href="https://discomap.eea.europa.eu/wise-freshwaterviewer/">The WISE Freshwater map viewer may be used to support this process, as it allows bathing</a></u> waters and SWBs to be visualised together on a single interactive map, thereby facilitating the identification of BW-SWB relations.</p>
+</section>
+</section>
+<section id="bathing-water-spatial-data">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">Bathing water spatial data</a><a class="headerlink" href="#bathing-water-spatial-data" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><span id="table-8"></span><table class="table" id="id10">
+<caption><span class="caption-number">Table 8 </span><span class="caption-text">. Bathingwater spatial data.</span><a class="headerlink" href="#id10" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Datatype</p></th>
+<th class="head"><p>Reporting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>geometry</p></td>
+<td><p>GM_MultiPoint</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Use the location of the monitoring point (see BWD, Annex III, §1(f))<br>as the representative point for the bathing water.<br>The geometry of spatial objects should be reported in the ETRS89-<br>GRS80 geodetic coordinate system<br>(urn:ogc:def:crs:EPSG::4258).  For areas outside the scope of<br>ETRS89, such as overseas territories, WGS 84<br>(urn:ogc:def:crs:EPSG::4326) must be used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>inspireIdLocalId</p></td>
+<td><p>String(254)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>A local identifier, assigned by the data provider. The local identifier<br>is unique within the namespace. It is recommended to use the same<br>value used in the thematicIdIdentifier.</p></td>
+</tr>
+<tr class="row-even"><td><p>inspireIdNamespace</p></td>
+<td><p>String(254)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Namespace, assigned by the data provider, uniquely identifying the<br>data source of the spatial object.</p></td>
+</tr>
+<tr class="row-odd"><td><p>inspireIdVersionId</p></td>
+<td><p>String(25)</p></td>
+<td><p>Conditional</p></td>
+<td><p>This element is reported when changes to the object are applied<br>(e.g. minor changes in the geometry, or corrections/updates to<br>other information that does not change the identity of the object<br>itself).</p></td>
+</tr>
+<tr class="row-even"><td><p>thematicIdIdentifier</p></td>
+<td><p>String(42)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Unique identifier of the bathing water.<br>The identifier must follow the syntax rules set for the WISE<br>identifiers<sup>(1)</sup>. The identifier must be equal to bathingWaterIdentifier<br>as reported under ROD 788.</p></td>
+</tr>
+<tr class="row-odd"><td><p>thematicIdIdentifierScheme</p></td>
+<td><p>IdentifierScheme</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the value of the thematicIdIdentifierScheme element is<br>always ‘euProtectedAreaCode’.</p></td>
+</tr>
+<tr class="row-even"><td><p>beginLifespanVersion</p></td>
+<td><p>Date(YYYY-MM-DD)</p></td>
+<td><p>Conditional</p></td>
+<td><p>Must be filled with a valid date when wiseEvolutionType is one of<br>the following: ‘creation’, ‘aggregation’, ‘change’, ‘changeCode’,<br>’splitting’, ‘changeBothAggregationAndSplitting’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>endLifespanVersion</p></td>
+<td><p>Date(YYYY-MM-DD)</p></td>
+<td><p>Conditional</p></td>
+<td><p>Must be filled with a valid date) when wiseEvolutionType is<br>‘deletion’.</p></td>
+</tr>
+<tr class="row-even"><td><p>predecessorsIdentifier</p></td>
+<td><p>String(42)</p></td>
+<td><p>Conditional</p></td>
+<td><p>This value is only reported when the bathing water is replacing<br>other(s) that where previously reported. The predecessor(s)<br>identifier must exist in the WFDProtectedAreavocabulary.</p></td>
+</tr>
+<tr class="row-odd"><td><p>predecessorsIdentifierScheme</p></td>
+<td><p>IdentifierScheme</p></td>
+<td><p>Conditional</p></td>
+<td><p>This value is only reported when the predecessorsIdentifier is<br>reported.<br>For BWD, the value of the thematicIdIdentifierScheme element is<br>always ‘euProtectedAreaCode’.</p></td>
+</tr>
+<tr class="row-even"><td><p>successorsIdentifier</p></td>
+<td><p>String(42)</p></td>
+<td><p>Conditional</p></td>
+<td><p>This value is only reported when the wiseEvolutionType value is<br>’deletion’ and the bathingwater has been replaced byother(s).</p></td>
+</tr>
+<tr class="row-odd"><td><p>successorsIdentifierScheme</p></td>
+<td><p>IdentifierScheme</p></td>
+<td><p>Conditional</p></td>
+<td><p>This value is only reported when the successorsIdentifier is<br>reported.<br>For BWD, the value of the thematicIdIdentifierScheme element is<br>always ‘euProtectedAreaCode’.</p></td>
+</tr>
+<tr class="row-even"><td><p>wiseEvolutionType</p></td>
+<td><p>WiseEvolutionTypeValue</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the value of the wiseEvolutionType element is one of the<br>following: ‘creation’, ‘deletion’, ‘aggregation’, ‘splitting’, ‘change’<br>’changeCode’, ‘changeBothAggregationAndSplitting’ and ‘noChange’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>nameTextInternational</p></td>
+<td><p>String(254)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>English exonym or an understandable English version of the bathing<br>water name. The nameTextInternationalvalue can only contain<br>letters of the basic Latin character set (A-Z), digits (0-9) spaces or<br>hyfens.Diacritics, special characters, accents, etc., are not allowed.</p></td>
+</tr>
+<tr class="row-even"><td><p>nameText</p></td>
+<td><p>String(254)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Name of the bathingwater in a national language.</p></td>
+</tr>
+<tr class="row-odd"><td><p>nameLanguage</p></td>
+<td><p>ISO 639-2 language codes</p></td>
+<td><p>Mandatory</p></td>
+<td><p>ISO 639-2/B code of the national language</p></td>
+</tr>
+<tr class="row-even"><td><p>designationPeriodBegin</p></td>
+<td><p>Date(YYYY-MM-DD)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>Use the start of the bathing season of the first year that the bathing<br>water was designated as such.</p></td>
+</tr>
+<tr class="row-odd"><td><p>designationPeriodEnd</p></td>
+<td><p>Date(YYYY-MM-DD)</p></td>
+<td><p>Conditional</p></td>
+<td><p>This value must be reported when the wiseEvolutionType value is<br>’deletion’.</p></td>
+</tr>
+<tr class="row-even"><td><p>Element</p></td>
+<td><p>Datatype</p></td>
+<td><p>Reporting</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-odd"><td><p>zoneType</p></td>
+<td><p>ZoneTypeCode</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the value of the zoneType element is always<br>’bathingWaters’</p></td>
+</tr>
+<tr class="row-even"><td><p>specialisedZoneType</p></td>
+<td><p>SpecialisedZoneTypeCode</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the value of the specialisedZoneType element is one of<br>the following: ‘coastalBathingWater’, ‘transitionalBathingWater’,<br>’lakeBathingWater’ or ‘riverBathingWater’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>legalBasisName</p></td>
+<td><p>String(254)</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the default value of the legalBasisName element is<br>’Directive 2006/7/EC of the European Parliament and of the Council<br>of 15 February 2006 concerning the management of bathing water<br>qualityand repealingDirective 76/160/EEC .’</p></td>
+</tr>
+<tr class="row-even"><td><p>legalBasisLink</p></td>
+<td><p>URLType</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the default value of thelegalBasisLinkelement is<br>’_<a class="reference external" href="http://data.europa.eu/eli/dir/2006/7/oj_">http://data.europa.eu/eli/dir/2006/7/oj_</a>’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>legalBasisLevel</p></td>
+<td><p>LegislationLevelValue</p></td>
+<td><p>Mandatory</p></td>
+<td><p>For BWD, the default value of thelegalBasisLevelelement is<br>’<em>european’.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>relatedZoneIdentifier</p></td>
+<td><p>String(254)</p></td>
+<td><p>Conditional</p></td>
+<td><p>For BWD, therelatedZoneIdentifiershould contain the identifier of<br>the SurfaceWaterBody where the bathing water is located. These<br>links should be established within the same water domain. For<br>example, a lake bathing water may be linked to a river surface water<br>bodyif both are located within the same catchment.</p></td>
+</tr>
+<tr class="row-odd"><td><p>relatedZoneIdentifierScheme</p></td>
+<td><p>IdentifierScheme</p></td>
+<td><p>Conditional</p></td>
+<td><p>TherelatedZoneIdentifierSchemevalue is defined by the related<br>zone chosen above.</p></td>
+</tr>
+<tr class="row-even"><td><p>sizeValue</p></td>
+<td><p>PositiveDecimalType</p></td>
+<td><p>Optional</p></td>
+<td><p>For BWD, this element is not required (but can beprovided).</p></td>
+</tr>
+<tr class="row-odd"><td><p>sizeUom</p></td>
+<td><p>UomSize</p></td>
+<td><p>Optional</p></td>
+<td><p>For BWD, this element is not required (but can beprovided).</p></td>
+</tr>
+<tr class="row-even"><td><p>link</p></td>
+<td><p>URLType</p></td>
+<td><p>Optional</p></td>
+<td><p>For BWD, thelinkelement should contain a resolvable URL to the<br>bathing water profile.<br>This information can also be provided in thelinkelement of the<br>Characterisationtable, if it is not known when the spatial data is<br>reported or if it changed after the spatial data was first reported.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>1 The WISE identifiers must:</p>
+<p>• Start with the ISO 3166-1 alpha-2 country code, except for Greece (‘EL’);</p>
+<p>• Be followed by the national code, with a maximum of 40 characters;</p>
+<p>• Use only uppercase letters [A to Z] and digits [0 to 9].</p>
+<p>• The underscore character (‘_’) or the hyphen character (‘-’) may be used as separators within the code (but not to separate the country code from the national code, and not in the end of the code).</p>
+<p><a class="reference external" href="https://cdr.eionet.europa.eu/help/WFD/WFD_780_2022/GISGuidance/WISE_GIS_Guidance.pdf">[Source: WISE GIS Guidance page 52]</a></p>
+</div></blockquote>
+<div class="pst-scrollable-table-container"><span id="table-9"></span><table class="table" id="id11">
+<caption><span class="caption-number">Table 9 </span><span class="caption-text">. WISE evolutio|n type vocabulary||</span><a class="headerlink" href="#id11" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>creation</p></td>
+<td><p>Creation</p></td>
+<td><p>The spatial object being reported is new and does not replace any previously reported objects. The<br>designationPeriodBeginelement must be filled with a valid date.</p></td>
+</tr>
+<tr class="row-odd"><td><p>changeCode</p></td>
+<td><p>Change in the<br>identifier</p></td>
+<td><p>The spatial object being reported replaces a previously reported object, simply due to a change in<br>thethematicIdIdentifier. Minor changes to the geometry can be reported (e.g. minor adjustments<br>to the delineation or locations, improved geometry resulting from a new spatial data source, etc.).<br>Updates to other attributes can also be reported. Note that the previously reported object will be<br>flagged for ‘deletion’ and is replaced by the newly report object.<br>Onepredecessor must be identified: the object bearingthethematicIdIdentifier.</p></td>
+</tr>
+<tr class="row-even"><td><p>change</p></td>
+<td><p>Change</p></td>
+<td><p>The spatial object identifier has not changed since the object was last reported. This code is used if<br>minor changes to the geometry are reported (e.g. minor adjustments to the bathing water location,<br>improvedgeometryresultingfrom a new spatial data source, etc.), or updates to other attributes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>aggregation</p></td>
+<td><p>Aggregation</p></td>
+<td><p>The spatial object being reported is the result of the spatial aggregation of two or more existing<br>spatial objects, and replaces the previously reported objects (i.e. two or more bathing waters are<br>replaced by only one).<br>Two (or more) comma-separatedpredecessors must be reported.</p></td>
+</tr>
+<tr class="row-even"><td><p>splitting</p></td>
+<td><p>Splitting</p></td>
+<td><p>The spatial object being reported is the result of the spatial splitting of one existing spatial object,<br>and replaces the previously reported object (i.e. one bathing water is split to two or more bathing<br>waters).<br>Onepredecessor must be reported.</p></td>
+</tr>
+<tr class="row-odd"><td><p>changeBothAggrega<br>tionAndSplitting</p></td>
+<td><p>Change due to<br>both aggregation<br>and splitting</p></td>
+<td><p>The spatial object being reported is the result of the combined spatial aggregation and splitting of<br>two or more existing spatial objects, and replaces the previously existing objects (i.e. the objects<br>being aggregated and/or split).<br>Two or morepredecessors must be reported.</p></td>
+</tr>
+<tr class="row-even"><td><p>deletion</p></td>
+<td><p></p></td>
+<td><p>The spatial object being reported is no longer in use. Depending of the specific case, the object may<br>be replaced by other objects (e.g. if it was split), or it may simply be retired (in which case it it will<br>have no successors). If a bathing water site will no longer be reported because it is ‘delisted’ and is<br>no longer considered a bathing water, thedesignationPeriodEndelement must be provided, with a<br>valid date value.<br>A typical example for the use of the ‘deletion’ option is the reporting of a bathing water that was<br>operating in previous season but it is no longer considered a bathing water due to a reduced<br>number of bathers or other reasons.</p></td>
+</tr>
+<tr class="row-odd"><td><p>noChange</p></td>
+<td><p>Change in the<br>identifier</p></td>
+<td><p>The spatial object identifier and geometry have not changed since the object was last reported.<br>Updates to other attributes can be reported (e.g. missing information may be available that was not<br>previouslyreported).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="data-delivery-in-the-central-data-repository">
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">Data delivery in the Central Data Repository</a><a class="headerlink" href="#data-delivery-in-the-central-data-repository" title="Link to this heading">#</a></h2>
+<section id="data-submission-in-reportnet-2">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">Data submission in Reportnet 2</a><a class="headerlink" href="#data-submission-in-reportnet-2" title="Link to this heading">#</a></h3>
+<p>Data can be uploaded in the Reportnet 2 Central Data Repository (CDR). For detailed guidance, see the <a class="reference external" href="http://cdr.eionet.europa.eu/help/BWD">document “How to use Reportnet for BWD reporting” at the BWD Help</a> section.</p>
+<p>Collections have already been created in CDR for the reporting of spatial data:</p>
+<ul class="simple">
+<li><p><u><a class="reference external" href="http://cdr.eionet.europa.eu/">http://cdr.eionet.europa.eu/</a></u> <em><u><a class="reference external" href="http://cdr.eionet.europa.eu/%7bcountry_code%7d/eu/bwd/bwd_788/">{country_code}</a></u></em> <u>/eu/bwd/bwd_788/</u></p></li>
+</ul>
+<p>Data submission in Reportnet 3</p>
+<p><mark>This section will be updated when Reportnet 3 becomes available for reporting.</mark></p>
+</section>
+<section id="resubmissions-and-updates">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">Resubmissions and updates</a><a class="headerlink" href="#resubmissions-and-updates" title="Link to this heading">#</a></h3>
+<p>If data is resubmitted or updated, then complete data sets have to be uploaded. Incomplete data sets will not pass the referential integrity quality control and thus cannot be further processed.</p>
+</section>
+</section>
+<section id="references">
+<h2><a class="toc-backref" href="#id31" role="doc-backlink">References</a><a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<p>EC, 2006, Directive 2006/7/EC of the European Parliament and of the Council of 15 February 2006 concerning the management of bathing water quality and repealing Directive 76/160/EEC, OJ L 64, 4.3.2006, <a class="reference external" href="http://data.europa.eu/eli/dir/2006/7/oj">pp. 37–51. URL: http://data.europa.eu/eli/dir/2006/7/oj</a></p>
+<p>EEA, 2015, <em>European bathing water quality in 2014,</em> EEA Report No 1/2015, European Environment Agency.</p>
+<p>EEA, 2015b, WISE - Bathing Water Quality Reporting under Directive 2006/7/EC (October 2015), URL: <u><a class="reference external" href="http://dd.eionet.europa.eu/datasets/latest/BWQ_2006">http://dd.eionet.europa.eu/datasets/latest/BWQ_2006</a></u></p>
+<p>EEA, 2016, WISE GIS Guidance, Guidance on the reporting of spatial data to WISE. Version 6.0.6. 2016-04-29. <a class="reference external" href="http://cdr.eionet.europa.eu/help/WFD/WFD_521_2016/GISGuidance/WISE_GISGuidance.pdf">URL: http://cdr.eionet.europa.eu/help/WFD/WFD_521_2016/GISGuidance/WISE_GISGuidance.pdf</a></p>
+<p>ENV, 2016, Clarification note in relation to the reporting of spatial data for Water Framework Directive (WFD) protected areas, in the context of the March 2016 reporting of the second River Basin Management Plans (RBMPs). 23 February 2016. URL:</p>
+<p><u><a class="reference external" href="http://cdr.eionet.europa.eu/help/WFD/WFD_521_2016/GISGuidance/Clarification%20note%20protected%20areas.pdf">http://cdr.eionet.europa.eu/help/WFD/WFD_521_2016/GISGuidance/Clarification%20note%20protected%2</a> <a class="reference external" href="http://cdr.eionet.europa.eu/help/WFD/WFD_521_2016/GISGuidance/Clarification%20note%20protected%20areas.pdf">0areas.pdf</a></u></p>
+<p>ETC/ICM, 2020, Guidelines for assessment under</p>
+<p>the Bathing Water Directive, European Topic Centre on Inland, Coastal and Marine waters, (<a class="reference external" href="https://cdr.eionet.europa.eu/help/BWD/Guidelines_for_assessment_under_the_BWD.pdf">https://cdr.eionet.europa.eu/help/BWD/Guidelines_for_assessment_under_the_BWD.pdf</a>), accessed 10 October 2021.</p>
+<p>WHO, 2003, <em>Guidelines for safe recreational water environments</em> , World Health Organization, Geneva <a class="reference external" href="http://www.who.int/water_sanitation_health/bathing/srwe1/en/">(http://www.who.int/water_sanitation_health/bathing/srwe1/en/), accessed 19 October 2015.</a></p>
+<p>WRc, 2014, <em>Reference Document for the monitoring and assessment requirements of the revised Bathing Water Directive,</em> Water Research Centre.</p>
+<p>19</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">WISE - Bathing Water Directive</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="HowTo_Reportnet_3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">How to use Reportnet 3 for the Bathing Water reporting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contents">Contents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-of-figures">List of Figures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-of-tables">List of Tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monitoring-and-classification-of-bathing-waters">Monitoring and Classification of Bathing Waters</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#characterisation-table">Characterisation table</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seasonalperiod-table">SeasonalPeriod table</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#monitoringresult-table">MonitoringResult table</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identification-of-bathing-waters">Identification of Bathing Waters</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protected-areas-under-the-water-framework-directive">Protected Areas under the Water Framework Directive</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinate-reference-systems">Coordinate reference systems</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#projection-metadata-files-prj">Projection metadata files (.prj)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-exchange">Data exchange</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#character-encoding">Character encoding</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#file-formats">File formats</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shapefile-format">Shapefile format</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-submission-and-resubmission">Data submission and resubmission</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bwd-spatial-data-set">BWD spatial data set</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting-predecessors-and-successors">Reporting predecessors and successors</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting-re-identified-bathing-waters">Reporting re-identified bathing waters</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bathing-water-spatial-data">Bathing water spatial data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-delivery-in-the-central-data-repository">Data delivery in the Central Data Repository</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-submission-in-reportnet-2">Data submission in Reportnet 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resubmissions-and-updates">Resubmissions and updates</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/eeadata/WISE.WFD.Documentation/edit/main/docs/WISE_BWD_Guidance.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/WISE_BWD_Guidance.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
