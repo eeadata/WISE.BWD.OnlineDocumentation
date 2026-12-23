@@ -1,0 +1,27 @@
+---
+config:
+  layout: dagre
+  theme: neutral
+  flowchart:
+   subGraphTitleMargin:
+     top: 10
+     bottom: 35
+---
+flowchart LR
+    subgraph MC["Identification of Bathing<br/>Areas - 2019<br/> "]
+        direction TB
+        C["Characterisation"]
+        SP["SeasonalPeriod"]
+        MR["MonitoringResult"]
+    end
+
+    subgraph ID["Identification of Bathing Areas - 2019"]
+        direction TB
+        BW["Bathing Water<br/>spatial data"]
+    end
+
+    C -- "1 ──── 1" --> BW
+    SP -- "1..n ──── 1" --> BW
+    MR -- "n ──── 1" --> BW
+
+    classDef default fill:white,stroke:#000;
