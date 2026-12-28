@@ -1,4 +1,4 @@
-# WISE BWD Guidance 
+# **WISE BWD Guidance**
 
 Guidance on the reporting of Bathing Water data to WISE 
 

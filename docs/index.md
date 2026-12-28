@@ -9,5 +9,7 @@ html_theme.sidebar_secondary.remove: true
 
 WISE_BWD_Guidance
 HowTo_Reportnet_3
+Guidelines
+BWD_787_Data_Dictionary
 ```
 
