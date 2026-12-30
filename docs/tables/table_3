@@ -1,0 +1,37 @@
+```{list-table}
+:class: status-matrix
+:header-rows: 1
+:width: 100%
+:widths: 20 20 20 20 20
+:align: left
+
+* - Parameter status (2006/7/EC)
+  - IE: Excellent
+  - IE: Good
+  - IE: Sufficient
+  - IE: Poor
+
+* - EC: Excellent
+  - [Excellent]{.status-excellent}
+  - [Good]{.status-good}
+  - [Sufficient]{.status-sufficient}
+  - [Poor]{.status-poor}
+
+* - EC: Good
+  - [Good]{.status-good}
+  - [Good]{.status-good}
+  - [Sufficient]{.status-sufficient}
+  - [Poor]{.status-poor}
+
+* - EC: Sufficient
+  - [Sufficient]{.status-sufficient}
+  - [Sufficient]{.status-sufficient}
+  - [Sufficient]{.status-sufficient}
+  - [Poor]{.status-poor}
+
+* - EC: Poor
+  - [Poor]{.status-poor}
+  - [Poor]{.status-poor}
+  - [Poor]{.status-poor}
+  - [Poor]{.status-poor}
+```
